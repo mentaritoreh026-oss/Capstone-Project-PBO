@@ -1,21 +1,39 @@
-# Capstone Project PBO
-# Capstone Project PBO: E-Commerce Inventory & Order Processing
+<div align="center">
 
-Capstone Project mata kuliah **Pemrograman Berorientasi Objek (CSP2171)**,
-Teknik Informatika, Universitas Sam Ratulangi. Studi kasus **Opsi B**:
-sistem pengelolaan stok barang dan pemrosesan pesanan toko online.
-Dibangun dengan **Python 3.12** tanpa library tambahan.
+# 🛒 Toko Online: E-Commerce Inventory & Order Processing
 
-## Fitur
+**Capstone Project Pemrograman Berorientasi Objek (CSP2171)**
+Teknik Informatika · Fakultas Teknik · Universitas Sam Ratulangi
 
-- Melihat daftar produk beserta harga dan stok
-- Membuat pesanan (beberapa item) dan membayar dengan kartu kredit atau e-wallet
-- Pajak PPN 11% dihitung otomatis
-- Stok berkurang setelah pembayaran berhasil
-- Riwayat pesanan, produk, dan pelanggan tersimpan di `data/app_data.json`
-- Menu demo penanganan error: harga negatif, stok kurang, saldo kurang
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![Paradigma](https://img.shields.io/badge/Paradigma-OOP-8A2BE2)
+![Dependensi](https://img.shields.io/badge/Dependensi-tanpa_library_tambahan-2EA44F)
+![Gaya Kode](https://img.shields.io/badge/Gaya_kode-PEP_8-1F6FEB)
+![Studi Kasus](https://img.shields.io/badge/Studi_kasus-Opsi_B-F59E0B)
 
-## Cara Menjalankan
+*Aplikasi konsol modular untuk mengelola stok barang, memproses pesanan, dan menangani pembayaran,
+dibangun dengan empat pilar OOP, custom exception, dan penyimpanan data ke JSON.*
+
+[Fitur](#-fitur) · [Cara Menjalankan](#-cara-menjalankan) · [Konsep PBO](#-penerapan-konsep-pbo) · [Class Diagram](#-class-diagram) · [Tim](#-tim-pengembang)
+
+</div>
+
+---
+
+## ✨ Fitur
+
+| | Fitur | Keterangan |
+|---|---|---|
+| 📦 | **Katalog produk** | Daftar produk lengkap dengan harga dan stok, termasuk produk diskon |
+| 🧾 | **Pemesanan** | Satu pesanan bisa berisi banyak item, total dan PPN 11% dihitung otomatis |
+| 💳 | **Dua metode bayar** | Kartu kredit (dibatasi limit) dan e-wallet (dibatasi saldo) |
+| 🛡️ | **Penanganan error** | Harga negatif, stok kurang, dan saldo kurang ditangani tanpa membuat program berhenti |
+| 💾 | **Data permanen** | Produk, pelanggan, stok, dan riwayat pesanan tersimpan di `data/app_data.json` |
+| 🎬 | **Mode demo** | Menu khusus untuk memperagakan tiga skenario error saat presentasi |
+
+---
+
+## 🚀 Cara Menjalankan
 
 ```bash
 git clone https://github.com/mentaritoreh026-oss/Capstone-Project-PBO.git
@@ -23,70 +41,74 @@ cd Capstone-Project-PBO
 python main.py
 ```
 
-Tidak ada dependensi yang perlu dipasang. Gunakan Python 3.12 atau lebih baru.
+> **Prasyarat:** Python 3.12 atau lebih baru. Tidak ada library yang perlu dipasang.
 
-## Struktur Proyek
+### 🖥️ Contoh Tampilan
 
-```
-Capstone-Project-PBO/
-├── models/
-│   ├── __init__.py
-│   ├── base.py            # PaymentGateway (kelas abstrak)
-│   ├── domain.py          # kelas konkret, composition, aggregation
-│   └── services.py        # OrderService (alur bisnis)
-├── exceptions/
-│   ├── __init__.py
-│   └── custom_exceptions.py   # hierarki custom exception
-├── storage/
-│   ├── __init__.py
-│   └── persistence.py     # simpan dan muat JSON (pathlib + json)
-├── data/
-│   └── app_data.json      # data tersimpan
-└── main.py                # titik masuk, menu interaktif
+```text
+===== TOKO ONLINE =====
+1. Lihat produk
+2. Buat pesanan
+3. Riwayat pesanan
+4. Demo error
+0. Keluar
+Pilih menu:
 ```
 
-## Penerapan Konsep PBO
+<details>
+<summary><b>🎬 Lihat hasil menu "Demo error"</b></summary>
+
+```text
+=== DEMO PENANGANAN ERROR ===
+
+[1] Harga negatif
+  Ditangkap InvalidPriceError: Harga tidak boleh negatif.
+
+[2] Stok kurang (stok 2, pesan 5)
+Pesanan DEMO-001 gagal: Stok 'Barang Demo' tidak cukup: tersedia 2, diminta 5.
+Proses pesanan DEMO-001 selesai.
+
+[3] Saldo e-wallet kurang (saldo 1.000, tagihan lebih besar)
+Pesanan DEMO-002 gagal: Saldo tidak cukup: saldo 1000, tagihan 22200.0.
+Proses pesanan DEMO-002 selesai.
+  Stok 'Barang Demo' tetap 2 (tidak berkurang).
+```
+
+Program tetap berjalan dan kembali ke menu setelah setiap error.
+
+</details>
+
+---
+
+## 🧱 Penerapan Konsep PBO
 
 | Konsep | Penerapan | Lokasi |
 |---|---|---|
-| Abstraksi | `PaymentGateway(ABC)` dengan `@abstractmethod process_payment()` | `models/base.py` |
-| Pewarisan | `CreditCardPayment` dan `EWalletPayment` memakai `super().__init__()` dan override `process_payment()` | `models/domain.py` |
-| Composition | `Order` membuat `OrderItem` sendiri di dalam `add_item()` | `models/domain.py` |
-| Aggregation | `Order` menerima `Customer`, `OrderItem` menerima `Product`, `OrderService` menerima `PaymentGateway` dari luar | `models/domain.py`, `models/services.py` |
-| Enkapsulasi | `Product.__price` dan `Product.__stock` private, diakses lewat getter dan setter yang menolak nilai negatif | `models/domain.py` |
-| Instance method | `reduce_stock()`, `get_subtotal()`, `place_order()` | `models/` |
-| Class method | `Product.create_discounted_product()`, `from_dict()` | `models/domain.py` |
-| Static method | `Product.calculate_tax()` | `models/domain.py` |
-| Custom exception | `StoreError` dan empat turunannya | `exceptions/custom_exceptions.py` |
-| try-except-else-finally | alur `OrderService.place_order()` | `models/services.py` |
-| Persistensi | `save_data()` dan `load_data()` ke JSON dengan `pathlib.Path` | `storage/persistence.py` |
-| Type hints | seluruh method dan atribut | semua modul |
+| 🎭 **Abstraksi** | `PaymentGateway(ABC)` dengan `@abstractmethod process_payment()` | `models/base.py` |
+| 🧬 **Pewarisan** | `CreditCardPayment` dan `EWalletPayment` memakai `super().__init__()` lalu meng-override `process_payment()` | `models/domain.py` |
+| 🧩 **Composition** | `Order` membuat objek `OrderItem` sendiri di dalam `add_item()` | `models/domain.py` |
+| 🔗 **Aggregation** | `Order` menerima `Customer`, `OrderItem` menerima `Product`, `OrderService` menerima `PaymentGateway` dari luar | `models/` |
+| 🔒 **Enkapsulasi** | `__price` dan `__stock` bersifat private, diakses lewat getter dan setter yang menolak nilai negatif | `models/domain.py` |
+| ⚙️ **Instance method** | `reduce_stock()`, `get_subtotal()`, `place_order()` | `models/` |
+| 🏭 **Class method** | `Product.create_discounted_product()` dan `from_dict()` | `models/domain.py` |
+| 🧮 **Static method** | `Product.calculate_tax()` | `models/domain.py` |
+| 🚨 **Custom exception** | `StoreError` dengan empat turunan | `exceptions/` |
+| 🧯 **try-except-else-finally** | Alur `OrderService.place_order()` | `models/services.py` |
+| 💾 **Persistensi** | `save_data()` dan `load_data()` memakai `pathlib.Path` dan `json` | `storage/persistence.py` |
+| 🏷️ **Type hints** | Seluruh method dan atribut | semua modul |
 
-## Hierarki Exception
+---
 
-```
-Exception
-└── StoreError
-    ├── InvalidPriceError        harga negatif
-    ├── InvalidStockError        stok atau jumlah tidak valid
-    ├── InsufficientStockError   stok tidak mencukupi
-    └── PaymentFailedError       saldo atau limit tidak cukup
-```
+## 📐 Class Diagram
 
-## Alur Pemrosesan Pesanan
+<div align="center">
 
-`OrderService.place_order()` menjalankan urutan berikut dalam blok
-`try-except-else-finally`:
+![Class Diagram](docs/class_diagram.png)
 
-1. Cek pesanan tidak kosong dan stok cukup
-2. Hitung total + pajak
-3. Proses pembayaran lewat `PaymentGateway`
-4. Kurangi stok setiap produk
-5. Simpan pesanan ke JSON
+</div>
 
-Jika salah satu langkah gagal, pesan error ditampilkan dan stok tidak berubah.
-
-## Class Diagram
+<details>
+<summary><b>Versi Mermaid (dirender langsung oleh GitHub)</b></summary>
 
 ```mermaid
 classDiagram
@@ -153,15 +175,84 @@ classDiagram
     OrderService ..> Order : uses
 ```
 
-Versi gambar tersedia di `docs/class_diagram.png`.
+</details>
 
-## Pembagian Tugas
+---
 
-| Anggota | Tanggung jawab |
-|---|---|
-| Anggota 1 | `PaymentGateway`, `CreditCardPayment`, `EWalletPayment`, penyimpanan JSON |
-| Anggota 2 | `Product`, `Customer` (enkapsulasi, classmethod, staticmethod) |
-| Anggota 3 | `OrderItem`, `Order`, `OrderService` (composition, aggregation, alur bisnis) |
-| Anggota 4 | custom exception, integrasi `domain.py`, `main.py`, pengujian, dokumentasi |
+## 🔄 Alur Pemrosesan Pesanan
 
-Isi nama anggota: _(lengkapi sebelum dikumpulkan)_
+```mermaid
+flowchart LR
+    A([Mulai]) --> B{Pesanan kosong<br/>atau stok kurang?}
+    B -- ya --> X[/InvalidStockError<br/>InsufficientStockError/]
+    B -- tidak --> C[Hitung total + PPN 11%]
+    C --> D{Bayar lewat<br/>PaymentGateway}
+    D -- gagal --> Y[/PaymentFailedError/]
+    D -- berhasil --> E[Kurangi stok]
+    E --> F[(Simpan ke JSON)]
+    F --> G([Pesanan berhasil])
+    X --> H([finally: proses selesai])
+    Y --> H
+    G --> H
+```
+
+Seluruh alur dibungkus `try-except-else-finally`: error ditangkap dan dijelaskan lewat pesan,
+stok baru berkurang setelah pembayaran berhasil, dan blok `finally` selalu dijalankan.
+
+---
+
+## 🚨 Hierarki Exception
+
+```text
+Exception
+└── StoreError
+    ├── InvalidPriceError        harga negatif atau diskon di luar 0-100%
+    ├── InvalidStockError        stok atau jumlah pesanan tidak valid
+    ├── InsufficientStockError   stok tidak mencukupi
+    └── PaymentFailedError       saldo atau limit tidak cukup
+```
+
+Karena semuanya turun dari `StoreError`, satu `except StoreError` sudah cukup untuk menangkap
+seluruh error aplikasi, dan error yang spesifik tetap bisa ditangkap tersendiri.
+
+---
+
+## 🗂️ Struktur Proyek
+
+```text
+Capstone-Project-PBO/
+├── 📁 models/
+│   ├── base.py              # PaymentGateway (kelas abstrak)
+│   ├── domain.py            # kelas konkret, composition, aggregation
+│   └── services.py          # OrderService (alur bisnis)
+├── 📁 exceptions/
+│   └── custom_exceptions.py # hierarki custom exception
+├── 📁 storage/
+│   └── persistence.py       # simpan dan muat JSON
+├── 📁 data/
+│   └── app_data.json        # data tersimpan
+├── 📁 docs/
+│   └── class_diagram.png
+└── 📄 main.py               # titik masuk, menu interaktif
+```
+
+---
+
+## 👥 Tim Pengembang
+
+| Anggota | Peran | Tanggung Jawab |
+|---|---|---|
+| **Anggota 1** | Pembayaran & Penyimpanan | `PaymentGateway`, `CreditCardPayment`, `EWalletPayment`, penyimpanan JSON |
+| **Anggota 2** | Produk & Pelanggan | `Product`, `Customer`: enkapsulasi, classmethod, staticmethod |
+| **Anggota 3** | Pesanan & Alur Bisnis | `OrderItem`, `Order`, `OrderService`: composition, aggregation, alur bisnis |
+| **Anggota 4** (Ketua) | Eksepsi, Integrasi & Kualitas | custom exception, integrasi `domain.py`, `main.py`, pengujian, dokumentasi |
+
+> ✏️ *Ganti "Anggota 1-4" dengan nama lengkap sebelum dikumpulkan.*
+
+---
+
+<div align="center">
+
+Dibuat untuk Capstone Project PBO · Universitas Sam Ratulangi · 2026
+
+</div>
