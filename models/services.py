@@ -24,12 +24,15 @@ class OrderService:
             # 1. Cek semua stok
             if not order.items:
                 raise InvalidStockError("Pesanan kosong.")
+            dipesan: dict[str, int] = {}
             for item in order.items:
-                if item.quantity > item.product.stock:
+                kode = item.product.product_id
+                dipesan[kode] = dipesan.get(kode, 0) + item.quantity
+                if dipesan[kode] > item.product.stock:
                     raise InsufficientStockError(
                         f"Stok '{item.product.name}' tidak cukup: "
                         f"tersedia {item.product.stock}, "
-                        f"diminta {item.quantity}."
+                        f"diminta {dipesan[kode]}."
                     )
 
             # 2. Total + pajak
