@@ -15,16 +15,14 @@ from models.services import OrderService
 from storage.persistence import load_data, save_data
 
 
-# ----------------------------------------------------------------------
-# Data awal dan persistensi
-# ----------------------------------------------------------------------
+
 def seed_products() -> dict[str, Product]:
     """Produk contoh jika belum ada data tersimpan."""
     products = [
         Product("P001", "Laptop Gaming", 12_000_000, 5),
         Product("P002", "Mouse Wireless", 150_000, 20),
         Product("P003", "Keyboard Mekanik", 600_000, 10),
-        # Alternative constructor (classmethod): harga diskon 20%
+       
         Product.create_discounted_product("P004", "Headset", 500_000, 8, 20),
     ]
     return {product.product_id: product for product in products}
@@ -63,9 +61,7 @@ def save_state(
     save_data(data)
 
 
-# ----------------------------------------------------------------------
-# Fungsi bantu tampilan dan input
-# ----------------------------------------------------------------------
+
 def format_rupiah(amount: float) -> str:
     return f"Rp{amount:,.0f}".replace(",", ".")
 
@@ -114,9 +110,7 @@ def choose_payment() -> PaymentGateway | None:
     return None
 
 
-# ----------------------------------------------------------------------
-# Menu utama
-# ----------------------------------------------------------------------
+
 def next_order_id() -> str:
     return f"ORD-{len(load_data().get('orders', [])) + 1:03d}"
 
@@ -128,7 +122,7 @@ def create_order_flow(
     if customer is None:
         return
 
-    order = Order(next_order_id(), customer)  # aggregation: customer dari luar
+    order = Order(next_order_id(), customer)  
     show_products(products)
     while True:
         product_id = input("\nID produk (kosong = selesai): ").strip().upper()
