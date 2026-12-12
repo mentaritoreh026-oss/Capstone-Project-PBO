@@ -6,8 +6,7 @@ from exceptions.custom_exceptions import (
     StoreError,
 )
 from models.base import PaymentGateway
-from models.order_part import Order
-from models.product_part import Product
+from models.domain import Order, Product
 from storage.persistence import load_data, save_data
 
 
@@ -29,7 +28,8 @@ class OrderService:
                 if item.quantity > item.product.stock:
                     raise InsufficientStockError(
                         f"Stok '{item.product.name}' tidak cukup: "
-                        f"tersedia {item.product.stock}, diminta {item.quantity}."
+                        f"tersedia {item.product.stock}, "
+                        f"diminta {item.quantity}."
                     )
 
             # 2. Total + pajak
@@ -47,10 +47,13 @@ class OrderService:
             data: dict = load_data()
             data.setdefault("orders", []).append(order.to_dict())
             save_data(data)
-        except (StoreError, OSError) as error:
+        except (StoreError, OSError, ValueError) as error:
             print(f"Pesanan {order.order_id} gagal: {error}")
         else:
-            print(f"Pesanan {order.order_id} berhasil. Total bayar: {grand_total}")
+            print(
+                f"Pesanan {order.order_id} berhasil. "
+                f"Total bayar: {grand_total}"
+            )
             success = True
         finally:
             print(f"Proses pesanan {order.order_id} selesai.")

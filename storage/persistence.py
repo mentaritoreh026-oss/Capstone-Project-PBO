@@ -1,7 +1,8 @@
 import json
 from pathlib import Path
 
-DATA_FILE: Path = Path(__file__).resolve().parent.parent / "data" / "app_data.json"
+BASE_DIR: Path = Path(__file__).resolve().parent.parent
+DATA_FILE: Path = BASE_DIR / "data" / "app_data.json"
 
 
 def save_data(data: dict) -> None:
