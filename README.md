@@ -242,12 +242,11 @@ Capstone-Project-PBO/
 
 | Anggota | Peran | Tanggung Jawab |
 |---|---|---|
-| **Anggota 1** | Pembayaran & Penyimpanan | `PaymentGateway`, `CreditCardPayment`, `EWalletPayment`, penyimpanan JSON |
-| **Anggota 2** | Produk & Pelanggan | `Product`, `Customer`: enkapsulasi, classmethod, staticmethod |
-| **Anggota 3** | Pesanan & Alur Bisnis | `OrderItem`, `Order`, `OrderService`: composition, aggregation, alur bisnis |
-| **Anggota 4** (Ketua) | Eksepsi, Integrasi & Kualitas | custom exception, integrasi `domain.py`, `main.py`, pengujian, dokumentasi |
+| **Kayla** | Pembayaran & Penyimpanan | `PaymentGateway`, `CreditCardPayment`, `EWalletPayment`, penyimpanan JSON |
+| **Anastasia** | Produk & Pelanggan | `Product`, `Customer`: enkapsulasi, classmethod, staticmethod |
+| **Vania** | Pesanan & Alur Bisnis | `OrderItem`, `Order`, `OrderService`: composition, aggregation, alur bisnis |
+| **Mentari**  | Eksepsi, Integrasi & Kualitas | custom exception, integrasi `domain.py`, `main.py`, pengujian, dokumentasi |
 
-> ✏️ *Ganti "Anggota 1-4" dengan nama lengkap sebelum dikumpulkan.*
 
 ---
 
