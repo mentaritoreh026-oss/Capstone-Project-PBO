@@ -103,7 +103,7 @@ Program tetap berjalan dan kembali ke menu setelah setiap error.
 
 <div align="center">
 
-![Class Diagram](docs/class_diagram.png)
+![Class Diagram](class_diagram.png)
 
 </div>
 
