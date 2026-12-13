@@ -2,7 +2,7 @@
 
 # 🛒 Toko Online: E-Commerce Inventory & Order Processing
 
-**Capstone Project Pemrograman Berorientasi Objek (CSP2171)**
+**Capstone Project Pemrograman Berorientasi Objek**
 Teknik Informatika · Fakultas Teknik · Universitas Sam Ratulangi
 
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
@@ -242,16 +242,16 @@ Capstone-Project-PBO/
 
 | Anggota | Peran | Tanggung Jawab |
 |---|---|---|
-| **Kayla** | Pembayaran & Penyimpanan | `PaymentGateway`, `CreditCardPayment`, `EWalletPayment`, penyimpanan JSON |
-| **Anastasia** | Produk & Pelanggan | `Product`, `Customer`: enkapsulasi, classmethod, staticmethod |
-| **Vania** | Pesanan & Alur Bisnis | `OrderItem`, `Order`, `OrderService`: composition, aggregation, alur bisnis |
-| **Mentari**  | Eksepsi, Integrasi & Kualitas | custom exception, integrasi `domain.py`, `main.py`, pengujian, dokumentasi |
+| **Kayla Sembiring (250211060005)** | Pembayaran & Penyimpanan | `PaymentGateway`, `CreditCardPayment`, `EWalletPayment`, penyimpanan JSON |
+| **Anastasia Tinungki (250211060029)** | Produk & Pelanggan | `Product`, `Customer`: enkapsulasi, classmethod, staticmethod |
+| **Vania Tjoa (250211060049)** | Pesanan & Alur Bisnis | `OrderItem`, `Order`, `OrderService`: composition, aggregation, alur bisnis |
+| **Mentari Toreh (250211060087)**  | Eksepsi, Integrasi & Kualitas | custom exception, integrasi `domain.py`, `main.py`, pengujian, dokumentasi |
 
 
 ---
 
 <div align="center">
 
-Dibuat untuk Capstone Project PBO · Universitas Sam Ratulangi · 2026
+Capstone Project PBO · Universitas Sam Ratulangi · 2026
 
 </div>
